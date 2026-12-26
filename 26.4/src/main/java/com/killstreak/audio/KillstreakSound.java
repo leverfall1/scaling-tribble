@@ -2,8 +2,8 @@ package com.killstreak.audio;
 
 import com.killstreak.config.KillstreakConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.Holder;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -28,21 +28,18 @@ public class KillstreakSound {
         }
         String src = cfg.soundSource.trim();
 
-        // Built-in bundled WAV sound inside the mod JAR
         if (src.startsWith("builtin:")) {
             String resourceName = src.substring("builtin:".length()).trim();
             playResourceWavAsync("/assets/killstreak/sounds/" + resourceName, cfg.soundVolume);
             return;
         }
 
-        // Custom external .wav file (inside config/killstreak/sounds or absolute path)
         Path wavPath = resolveWavFile(src);
         if (wavPath != null && Files.isRegularFile(wavPath)) {
             playWavFileAsync(wavPath.toFile(), cfg.soundVolume);
             return;
         }
 
-        // Minecraft sound ID fallback
         playMinecraftSound(src, cfg.soundVolume, cfg.soundPitch);
     }
 
@@ -116,7 +113,7 @@ public class KillstreakSound {
             return;
         }
         Optional<SoundEvent> soundOpt = BuiltInRegistries.SOUND_EVENT.getOptional(id);
+        SoundEvent event = soundOpt.orElseGet(() -> SoundEvent.createVariableRangeEvent(id));
         client.execute(() -> client.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(event), pitch, volume)));
-        client.execute(() -> client.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, volume)));
     }
 }
