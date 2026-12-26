@@ -98,7 +98,7 @@ public class KillstreakHud {
     }
 
     private static Projected projectToScreen(Minecraft client, Vec3 worldPos, int screenW, int screenH) {
-        Camera camera = client.gameRenderer.getMainCamera();
+        Camera camera = client.gameRenderer.mainCamera();
         Vec3 camPos = camera.position();
         double dx = worldPos.x - camPos.x;
         double dy = worldPos.y - camPos.y;
