@@ -101,7 +101,17 @@ public class KillstreakConfigScreen extends Screen {
         timeoutField = addField(leftX, y + 9, colW, String.valueOf(cfg.resetTimeoutSeconds), 6);
         addRenderableWidget(Button.builder(Component.translatable("killstreak.open_sounds"), btn -> {
             Path soundsDir = KillstreakConfig.getSoundsDir();
-            Util.getPlatform().openFile(soundsDir.toFile());
+           try {
+    String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
+    if (os.contains("win")) {
+        new ProcessBuilder("explorer.exe", soundsDir.toAbsolutePath().toString()).start();
+    } else if (os.contains("mac")) {
+        new ProcessBuilder("open", soundsDir.toAbsolutePath().toString()).start();
+    } else {
+        new ProcessBuilder("xdg-open", soundsDir.toAbsolutePath().toString()).start();
+    }
+} catch (Exception ignored) {
+}
         }).bounds(rightX, y + 9, colW, 18).build());
 
         int bottomY = this.height - 26;
