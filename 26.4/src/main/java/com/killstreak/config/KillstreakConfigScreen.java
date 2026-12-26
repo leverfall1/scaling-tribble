@@ -7,7 +7,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
 
 import java.nio.file.Path;
 
@@ -101,17 +100,17 @@ public class KillstreakConfigScreen extends Screen {
         timeoutField = addField(leftX, y + 9, colW, String.valueOf(cfg.resetTimeoutSeconds), 6);
         addRenderableWidget(Button.builder(Component.translatable("killstreak.open_sounds"), btn -> {
             Path soundsDir = KillstreakConfig.getSoundsDir();
-           try {
-    String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
-    if (os.contains("win")) {
-        new ProcessBuilder("explorer.exe", soundsDir.toAbsolutePath().toString()).start();
-    } else if (os.contains("mac")) {
-        new ProcessBuilder("open", soundsDir.toAbsolutePath().toString()).start();
-    } else {
-        new ProcessBuilder("xdg-open", soundsDir.toAbsolutePath().toString()).start();
-    }
-} catch (Exception ignored) {
-}
+            try {
+                String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
+                if (os.contains("win")) {
+                    new ProcessBuilder("explorer.exe", soundsDir.toAbsolutePath().toString()).start();
+                } else if (os.contains("mac")) {
+                    new ProcessBuilder("open", soundsDir.toAbsolutePath().toString()).start();
+                } else {
+                    new ProcessBuilder("xdg-open", soundsDir.toAbsolutePath().toString()).start();
+                }
+            } catch (Exception ignored) {
+            }
         }).bounds(rightX, y + 9, colW, 18).build());
 
         int bottomY = this.height - 26;
@@ -180,8 +179,8 @@ public class KillstreakConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         int colW = 150;
         int gap = 12;
