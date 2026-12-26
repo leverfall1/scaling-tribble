@@ -3,7 +3,6 @@ package com.killstreak.hud;
 import com.killstreak.config.KillstreakConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -49,7 +48,7 @@ public class KillstreakHud {
         POPUPS.clear();
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         KillstreakConfig cfg = KillstreakConfig.get();
         if (!cfg.enabled || POPUPS.isEmpty()) {
             return;
